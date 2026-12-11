@@ -24,7 +24,7 @@
 .participation h2{font-size:clamp(30px,3.2vw,44px);line-height:1.2;color:#fff;margin-bottom:25px}
 .participation p{color:#fff;font-size:16px;line-height:1.85;max-width:1120px}
 .brand .brand-name{display:flex!important;flex-direction:column;gap:3px;line-height:1;border:0;padding:0}
-.brand .brand-name strong{font-family:Manrope,sans-serif;font-size:46px;font-weight:800;letter-spacing:.015em;line-height:1}
-.brand .brand-name small{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.16em;line-height:1.3}
+.brand .brand-name strong{font-family:Manrope,sans-serif;font-size:22px;font-weight:700;letter-spacing:.015em;line-height:1}
+.brand .brand-name small{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;letter-spacing:.04em;line-height:1.3}
 .brand{gap:13px}
-@media(max-width:650px){.participation{padding:54px 0 58px}.participation h2{font-size:31px;margin-bottom:22px}.participation p{font-size:15px;line-height:1.9}.brand .brand-name strong{font-size:38px}.brand .brand-name small{font-size:11px}}
+@media(max-width:650px){.participation{padding:54px 0 58px}.participation h2{font-size:31px;margin-bottom:22px}.participation p{font-size:15px;line-height:1.9}.brand .brand-name strong{font-size:21px}.brand .brand-name small{font-size:15px}}
