@@ -11,4 +11,4 @@ Prompt briefs: (1) close-up of hands playing an acoustic guitar, dark neutral ba
 
 Design is an original implementation inspired by the user-selected Gracevora reference, with NLF red accents. The old source website's mission, values and participation advisory have been retained.
 
-Photo-card update: Worship, Prayer and Community now use the supplied reference’s image-over-white-panel layout with rounded outer corners, subtle shadows and concise links. Indian context is preferred where natural; it is not required for every image.
+Photo-card update: Worship, Prayer and Community now use the supplied reference’s image-over-details layout with rounded images, no outer border or shadow, and concise links. Indian context is preferred where natural; it is not required for every image.

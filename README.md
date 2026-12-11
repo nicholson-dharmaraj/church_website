@@ -26,7 +26,7 @@ Website copy remains English for approval. UTF-8 pages, data fields and the data
 
 ## Still to confirm
 
-- Hindi/English service time: old Home says 8:30–10:00 AM; old Contact says 9:00–10:30 AM. Display remains “Morning service”.
+- Hindi/English service time confirmed by the church: 8:30–10:00 AM every Sunday (updated on Home and Contact).
 - Reconfirm Kannada/Konkani 10:30 AM–12:00 PM and precise map pin.
 - Public phone/WhatsApp/social links, if wanted. No invented details.
 - Full doctrinal statements, if wanted; source only had the introductory paragraph.

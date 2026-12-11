@@ -89,7 +89,7 @@ Check copyright/recording permissions and use approved Bible translation wording
 4. Upload a short test MP3, confirm draft privacy, publish it, play/seek/download on mobile and desktop, then unpublish and confirm public access stops.
 5. Confirm changes to recipient settings require authentication/password and do not alter existing recipient snapshots.
 6. Confirm HTTPS/session cookies, form spam controls, admin login limits, backups and server error logging.
-7. Confirm original service timings and map destination with the church before public launch.
+7. Hindi/English is confirmed as 8:30–10:00 AM. Reconfirm the Kannada/Konkani service and map destination before public launch.
 
 ## Deployment/redeployment notes
 
