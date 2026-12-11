@@ -1,30 +1,49 @@
 # New Life Fellowship Karwar
 
-Three-page responsive static website: Home (`index.html`), Who We Are (`who-we-are.html`), and Contact (`contact.html`). Built with semantic HTML, CSS and small vanilla JavaScript; no build step or package dependencies. Relative links support subdirectory hosting, including GitHub Pages.
+Four public pages with a private PHP admin backend, built for Hostinger PHP web hosting.
 
-## Preview
+- **Home:** NLF source logo, prominent participation notice immediately after the hero, face-free Indian-context illustrative imagery, services and welcome.
+- **Who We Are:** full source introduction, vision/mission, five commitments, six core values, and statement-of-faith introduction.
+- **Bible Promises:** published audio, language/search filters, native players with seeking, downloads. No invented sample recordings.
+- **Contact:** enquiries/prayer requests stored privately, plus SMTP notifications.
+- **Admin:** sign in, audio uploads/drafts/publishing/editing/deletion, private messages, delivery status/retry, primary recipient and CC settings, password changes.
 
-Run `python3 -m http.server 8000` in this directory and open http://localhost:8000. Publish this directory on any static host. Pushing the code does not itself configure or publish hosting.
+## Runtime and setup
 
-## Before launch
+PHP 8.2+, PDO MySQL, Fileinfo, OpenSSL, MariaDB/MySQL, HTTPS. Static pages can render independently, but forms/audio/admin require PHP and the configured database. No Node build, form subscription, or WordPress installation is required. Hosting/email storage and sending limits still apply.
 
-- Confirm Hindi/English service time. The old Home page says 8:30–10:00 AM; Contact says 9:00–10:30 AM. The new site intentionally says “Morning service” until confirmed.
-- Reconfirm Kannada/Konkani 10:30 AM–12:00 PM from the old site.
-- Supply official NLF logo and exact brand red. Current text wordmark is a temporary treatment; accent is #c62835.
-- Supply church photos. The current Bible image is illustrative stock, not a photo of NLF Karwar.
-- Supply public phone/WhatsApp, email and verified social URLs. No invented details or Wix social links are included.
-- Configure a secure form receiver and privacy/retention wording before adding a contact/prayer form. The current Contact page deliberately provides directions and in-person connection instead of a nonfunctional form. No visitor data is collected.
-- Confirm exact map pin; current directions link searches the published church address.
-- Confirm 2027 theme; none has been assumed.
-- Supply full doctrinal statements if desired. Only the Statement of Faith introduction was available on the old About page; no doctrine has been invented. Godly Character had no explanatory text.
-- Add production canonical URLs, sitemap and social preview URL after choosing the hosting domain.
+**Read [DEPLOYMENT.md](DEPLOYMENT.md) before deploying.** Configuration, credentials and audio storage belong outside `public_html`; none are committed. PHPMailer 7.5.0 is vendored under `app/mail` with its license. Composer is not required on the host.
 
-## Content and design
+Notifications default to `nicholson@nlfkarwar.org`; sender is `contact@nlfkarwar.org`. CCs are initially empty and editable in admin. SMTP authentication must be configured server-side. Reply-To is the visitor's email. Recipient lists are captured on submission, so changing settings does not redirect older prayer requests. The form reports receipt only after database insertion, even if email fails; notification status/retry is visible in admin.
 
-Church copy adapted from https://nicholsonlevi.wixsite.com/nlfkarwar and its `/about` and `/contact` pages. All five commitments and six values are retained on Who We Are. Participation advisory is retained in each footer. Design inspired by the user-selected https://gracevora.framer.website/ with a red, black and off-white palette and original implementation.
+## Audio
 
-Illustrative Bible photograph: https://images.unsplash.com/photo-1504052434569-70ad5836ab65 (stored locally). Google Fonts supplies DM Sans and Manrope with local sans-serif fallbacks. Replace with church-owned imagery before final launch if preferred.
+Upload MP3 (recommended) or WAV, maximum 25 MB subject to PHP limits. Enter title, Bible reference, language, optional topic and verse text. New audio is a draft unless Publish is selected. Files live outside the public root and are served by `media.php` with range support; drafts require an admin session. Unpublishing prevents future public fetches, but cannot retract downloaded copies. Deleting a recording permanently removes its stored file.
 
-## Checks
+## English first
 
-Run `node --check script.js` for JavaScript syntax. Browser QA should cover all three pages, desktop/mobile navigation, keyboard focus, Contact disclosures, directions and all internal anchors. No backend or form service is required for this version.
+Website copy remains English for approval. UTF-8 pages, data fields and the database support Kannada and Hindi. Audio language is independent of page language. Reviewed translations and a page-language switcher remain a later phase; no unreviewed auto-translation is published.
+
+## Still to confirm
+
+- Hindi/English service time: old Home says 8:30–10:00 AM; old Contact says 9:00–10:30 AM. Display remains “Morning service”.
+- Reconfirm Kannada/Konkani 10:30 AM–12:00 PM and precise map pin.
+- Public phone/WhatsApp/social links, if wanted. No invented details.
+- Full doctrinal statements, if wanted; source only had the introductory paragraph.
+- 2027 theme and reviewed translations.
+- Hostinger database and private config, admin setup, SMTP credentials, and live delivery test.
+
+## Validation
+
+```
+find . -name '*.php' -not -path './app/mail/*' -exec php -l {} \;
+node --check script.js
+python3 tests/integration.py
+python3 tests/smtp.py
+```
+
+Tests need PHP CLI with PDO SQLite, Fileinfo and OpenSSL; `openssl` CLI is needed by the TLS mail fixture. Set `PHP_BIN` to a wrapper/executable if necessary. Tests use temporary local storage and synthetic messages, and never send internet email. They cover protected admin routes, CSRF, CC validation, consent, duplicate submissions, email failure persistence, escaped messages, upload validation, draft privacy, range playback/download, unpublishing/deletion, recipient snapshots and rate limiting. The SMTP fixture checks TLS, sender, CC, Reply-To and duplicate notification prevention. Production MySQL and Hostinger delivery still need staging verification.
+
+See [ASSETS.md](ASSETS.md) for original logo and illustrative image provenance.
+
+Browser checks (optional developer dependency): install Playwright outside production, then run `node tests/browser.cjs` from a development checkout. Set `PHP_BIN` or `CHROMIUM_PATH` if necessary. Checks cover four public pages at 1440/768/390px, five admin pages at 390px, images, mobile menu, form initialisation/submission, audio upload/publish/filter/play/download. Uses a temporary SQLite database on localhost:8187 and sends no internet email.

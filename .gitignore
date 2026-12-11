@@ -1,0 +1,10 @@
+config.php
+.env
+.env.*
+!*.example
+nlf-private/
+*.sqlite
+*.sqlite-*
+*.log
+node_modules/
+.DS_Store
