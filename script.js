@@ -79,3 +79,59 @@ if (audioList) {
   language.addEventListener('change',render); search.addEventListener('input',render);
   fetch('api/promises.php',{cache:'no-store'}).then(async response=>{const data=await response.json();if(!response.ok||!data.ok)throw new Error();recordings=data.items;render();}).catch(()=>{status.textContent='Recordings are temporarily unavailable. Please try again later.';});
 }
+
+const promiseGrid = document.querySelector('#promise-grid');
+if (promiseGrid) {
+  const promiseSearch = document.querySelector('#promise-search');
+  const promiseCards = [...promiseGrid.querySelectorAll('.promise-day')];
+  const promiseCount = document.querySelector('#promise-count');
+  const noPromises = document.querySelector('#promise-no-results');
+  function filterPromises() {
+    const term = promiseSearch.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    for (const card of promiseCards) {
+      const matches = card.textContent.toLocaleLowerCase().includes(term);
+      card.hidden = !matches;
+      if (matches) visible++;
+    }
+    promiseCount.textContent = visible + ' promise' + (visible === 1 ? '' : 's');
+    noPromises.hidden = visible !== 0;
+  }
+  promiseSearch.addEventListener('input', filterPromises);
+
+  const booklet = document.querySelector('#booklet-download');
+  const bookletStatus = document.querySelector('#booklet-status');
+  fetch('api/booklet.php', {cache:'no-store'}).then(async response => {
+    const data = await response.json();
+    if (response.ok && data.available) {
+      booklet.hidden = false;
+      bookletStatus.hidden = true;
+    }
+  }).catch(() => {});
+
+  function normalizeReference(value) {
+    return value.toLocaleLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  fetch('api/promises.php', {cache:'no-store'}).then(async response => {
+    const data = await response.json();
+    if (!response.ok || !data.ok) return;
+    const english = data.items.filter(item => item.language === 'English');
+    for (const card of promiseCards) {
+      const target = card.querySelector('.promise-audio');
+      const reference = normalizeReference(target.dataset.reference);
+      const item = english.find(record => normalizeReference(record.reference) === reference);
+      if (!item) continue;
+      target.replaceChildren();
+      const audio = document.createElement('audio');
+      audio.controls = true;
+      audio.preload = 'none';
+      audio.src = 'media.php?id=' + encodeURIComponent(item.id);
+      audio.setAttribute('aria-label', 'Listen to ' + item.reference);
+      const download = document.createElement('a');
+      download.className = 'download';
+      download.href = audio.src + '&download=1';
+      download.textContent = 'Download audio ↓';
+      target.append(audio, download);
+    }
+  }).catch(() => {});
+}

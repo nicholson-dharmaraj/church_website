@@ -4,9 +4,9 @@ Four public pages with a private PHP admin backend, built for Hostinger PHP web 
 
 - **Home:** NLF source logo, prominent participation notice immediately after the hero, face-free Indian-context illustrative imagery, services and welcome.
 - **Who We Are:** full source introduction, vision/mission, five commitments, six core values, and statement-of-faith introduction.
-- **Bible Promises:** published audio, language/search filters, native players with seeking, downloads. No invented sample recordings.
+- **Bible Promises:** 31 English promises from the supplied reading plan, search, audio playback/downloads, and an optional downloadable PDF booklet. Published recordings support English, Kannada, and Hindi.
 - **Contact:** enquiries/prayer requests stored privately, plus SMTP notifications.
-- **Admin:** sign in, audio uploads/drafts/publishing/editing/deletion, private messages, delivery status/retry, primary recipient and CC settings, password changes.
+- **Admin:** sign in, audio uploads/drafts/publishing/editing/deletion, English promises booklet upload, private messages, delivery status/retry, primary recipient and CC settings, password changes.
 
 ## Runtime and setup
 

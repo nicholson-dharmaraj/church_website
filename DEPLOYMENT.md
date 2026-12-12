@@ -77,7 +77,9 @@ Mark messages read or delete them when no longer needed. Deletion does not recal
 
 ## 5. Audio management
 
-**Admin → Bible Promises**: upload a genuine MP3/WAV, title, reference, language (English/Kannada/Hindi), optional topic and approved verse text. Save a draft to preview privately, or check Publish. Visitors can filter, play, seek and download published files. Edit to unpublish. Confirm the checkbox before permanent deletion.
+**Admin → Bible Promises**: upload a genuine MP3/WAV, title, reference, language (English/Kannada/Hindi), optional topic and approved verse text. Save a draft to preview privately, or check Publish. English recordings with a matching Bible reference appear under the corresponding day in the 31-day plan. Visitors can filter, play, seek and download published files. Edit to unpublish. Confirm the checkbox before permanent deletion.
+
+**Admin → Promises booklet**: upload or replace the English 31-day PDF (maximum 15 MB). It is stored in the private storage directory, and the Promises page enables its download after upload.
 
 Check copyright/recording permissions and use approved Bible translation wording. Audio files are on the hosting account, not GitHub. Back up the database and private audio directory together; code-only deployments must never erase them.
 
