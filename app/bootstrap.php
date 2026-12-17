@@ -81,4 +81,19 @@ function flash(string $message): void { $_SESSION['flash']=$message; }
 function redirect(string $path): never { header('Location: '.base_url($path),true,303); exit; }
 function api_error(string $message,int $status=400): never { http_response_code($status); header('Content-Type: application/json; charset=utf-8'); echo json_encode(['ok'=>false,'message'=>$message]); exit; }
 function post_only(): void { if($_SERVER['REQUEST_METHOD']!=='POST'){header('Allow: POST');http_response_code(405);exit;} }
-function report_failure(Throwable $ex): void { error_log('NLF operation failed: '.get_class($ex)); }
+function report_failure(Throwable $ex): void {
+    $knownSetupErrors = [
+        'Site configuration is missing.',
+        'Invalid configuration.',
+        'Storage must be outside the website.',
+        'HTTPS is required.',
+    ];
+    $detail = match (true) {
+        $ex instanceof ParseError => 'PHP syntax error.',
+        $ex instanceof PDOException => 'Database error (SQLSTATE ' .
+            (preg_match('/^[A-Z0-9]{5}$/D', (string)$ex->getCode()) ? $ex->getCode() : 'unknown') . ').',
+        get_class($ex) === RuntimeException::class && in_array($ex->getMessage(), $knownSetupErrors, true) => $ex->getMessage(),
+        default => get_class($ex),
+    };
+    error_log('NLF operation failed: ' . $detail);
+}
